@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authentication Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center p-4">
+  <!-- Login/Signup Container -->
+  <div id="authContainer" class="bg-white rounded-lg shadow-xl p-8 w-full max-w-md">
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+      <h1 class="text-3xl font-bold text-gray-800 mb-2">Sign In</h1>
+      <p class="text-gray-600 mb-6">Enter your credentials to access the portal</p>
+
+      <div id="loginMessage" class="hidden mb-4"></div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-gray-700 font-medium mb-2">Username</label>
+          <input type="text" id="loginUsername" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition" />
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-medium mb-2">Password</label>
+          <div class="relative">
+            <input type="password" id="loginPassword" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition pr-12" />
+            <button type="button" onclick="togglePassword('loginPassword')" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700">👁️</button>
+          </div>
+        </div>
+
+        <button onclick="handleLogin()" id="loginBtn" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+          Sign In
+        </button>
+      </div>
+
+      <div class="mt-6 text-center">
+        <button onclick="switchToSignup()" class="text-blue-600 hover:text-blue-700 font-medium">
+          Don't have an account? Sign Up
+        </button>
+      </div>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="signupForm" class="hidden">
+      <h1 class="text-3xl font-bold text-gray-800 mb-2">Sign Up</h1>
+      <p class="text-gray-600 mb-6">Fill in your details to create an account</p>
+
+      <div id="signupMessage" class="hidden mb-4"></div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-gray-700 font-medium mb-2">First Name</label>
+          <input type="text" id="signupFirstName" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition" />
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-medium mb-2">Last Name</label>
+          <input type="text" id="signupLastName" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition" />
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-medium mb-2">Username</label>
+          <input type="text" id="signupUsername" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition" />
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-medium mb-2">Password</label>
+          <div class="relative">
+            <input type="password" id="signupPassword" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition pr-12" />
+            <button type="button" onclick="togglePassword('signupPassword')" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700">👁️</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-medium mb-2">Email ID</label>
+          <input type="email" id="signupEmail" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition" />
+        </div>
+
+        <button onclick="handleSignup()" id="signupBtn" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+          Sign Up
+        </button>
+      </div>
+
+      <div class="mt-6 text-center">
+        <button onclick="switchToLogin()" class="text-blue-600 hover:text-blue-700 font-medium">
+          Already have an account? Sign In
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-6 pt-6 border-t border-gray-200">
+      <p class="text-xs text-gray-500 text-center">
+        Your data is securely stored in our database.
+      </p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="hidden bg-white rounded-lg shadow-xl p-8 w-full max-w-2xl">
+    <div class="text-center mb-6">
+      <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <span class="text-4xl">✓</span>
+      </div>
+      <h1 class="text-3xl font-bold text-gray-800 mb-2">Welcome to the Portal!</h1>
+      <p class="text-gray-600">You have successfully logged in</p>
+    </div>
+
+    <div class="bg-gray-50 rounded-lg p-6 mb-6">
+      <h2 class="text-xl font-semibold text-gray-800 mb-4">User Details</h2>
+      <div class="space-y-3">
+        <div class="flex justify-between border-b pb-2">
+          <span class="font-medium text-gray-600">First Name:</span>
+          <span class="text-gray-800" id="userFirstName"></span>
+        </div>
+        <div class="flex justify-between border-b pb-2">
+          <span class="font-medium text-gray-600">Last Name:</span>
+          <span class="text-gray-800" id="userLastName"></span>
+        </div>
+        <div class="flex justify-between border-b pb-2">
+          <span class="font-medium text-gray-600">Username:</span>
+          <span class="text-gray-800" id="userUsername"></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="font-medium text-gray-600">Email:</span>
+          <span class="text-gray-800" id="userEmail"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-blue-50 rounded-lg p-4 mb-6">
+      <p class="text-blue-800 text-sm">
+        🎉 You now have access to all portal services. Your session is active.
+      </p>
+    </div>
+
+    <button onclick="handleLogout()" class="w-full bg-red-600 text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors">
+      Logout
+    </button>
+  </div>
+
+  <!-- JS Section -->
+  <script>
+    function togglePassword(id) {
+      const input = document.getElementById(id);
+      input.type = input.type === "password" ? "text" : "password";
+    }
+
+    function switchToSignup() {
+      document.getElementById("loginForm").classList.add("hidden");
+      document.getElementById("signupForm").classList.remove("hidden");
+      clearMessages();
+    }
+
+    function switchToLogin() {
+      document.getElementById("signupForm").classList.add("hidden");
+      document.getElementById("loginForm").classList.remove("hidden");
+      clearMessages();
+    }
+
+    function clearMessages() {
+      document.getElementById("loginMessage").classList.add("hidden");
+      document.getElementById("signupMessage").classList.add("hidden");
+    }
+
+    function showMessage(elementId, message, isError) {
+      const msg = document.getElementById(elementId);
+      const color = isError ? "bg-red-50 text-red-800" : "bg-green-50 text-green-800";
+      msg.className = `flex items-center gap-2 p-3 rounded-lg mb-4 ${color}`;
+      msg.innerHTML = `<span>${isError ? "⚠️" : "✓"}</span><span class="text-sm">${message}</span>`;
+      msg.classList.remove("hidden");
+    }
+
+    async function handleSignup() {
+      const data = {
+        firstName: document.getElementById("signupFirstName").value.trim(),
+        lastName: document.getElementById("signupLastName").value.trim(),
+        username: document.getElementById("signupUsername").value.trim(),
+        password: document.getElementById("signupPassword").value.trim(),
+        email: document.getElementById("signupEmail").value.trim(),
+      };
+
+      const res = await fetch("/api/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      const result = await res.json();
+      if (res.ok) {
+        showMessage("signupMessage", result.message, false);
+        setTimeout(() => switchToLogin(), 1500);
+      } else {
+        showMessage("signupMessage", result.error || "Signup failed", true);
+      }
+    }
+
+    async function handleLogin() {
+      const data = {
+        username: document.getElementById("loginUsername").value.trim(),
+        password: document.getElementById("loginPassword").value.trim(),
+      };
+
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      const result = await res.json();
+      if (res.ok) {
+        showMessage("loginMessage", result.message, false);
+        setTimeout(() => showDashboard(result.user), 1000);
+      } else {
+        showMessage("loginMessage", result.error || "Login failed", true);
+      }
+    }
+
+    function showDashboard(user) {
+      document.getElementById("authContainer").classList.add("hidden");
+      document.getElementById("dashboard").classList.remove("hidden");
+
+      document.getElementById("userFirstName").textContent = user.firstName;
+      document.getElementById("userLastName").textContent = user.lastName;
+      document.getElementById("userUsername").textContent = user.username;
+      document.getElementById("userEmail").textContent = user.email;
+    }
+
+    function handleLogout() {
+      document.getElementById("dashboard").classList.add("hidden");
+      document.getElementById("authContainer").classList.remove("hidden");
+      switchToLogin();
+    }
+  </script>
+</body>
+</html>
